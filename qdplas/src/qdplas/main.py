@@ -158,7 +158,7 @@ def classify_plasmids(contig_infos: pd.DataFrame) -> pd.DataFrame:
 
 
     # make sure the df is in the correct format for the classifier
-    features = ["length", "relative_length", "gc_content", "relative_gc_content", "depth"]
+    features = ["length", "relative_length", "gc_content", "relative_gc_content"]
     X = contig_infos[features]
 
     # For now, classify everything as chromosomic
