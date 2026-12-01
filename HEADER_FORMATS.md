@@ -1,9 +1,5 @@
 # FASTA header formats of bacterial long-read / hybrid assemblers
 
-Reference for what `contigcheck.py` can read from a FASTA header alone.
-Verified 2026-12-01 against official docs or the tools' own source code (default branch
-at that date, not a pinned release; formats can change between versions).
-
 **Evidence levels**
 - `docs` – shown in the tool's official documentation
 - `source` – read from the code that writes the header
@@ -54,14 +50,3 @@ at that date, not a pinned release; formats can change between versions).
 13. Shovill README, Quick Start and Output files → contigs.fa: https://github.com/tseemann/shovill
 14. SPAdes docs, "Contigs and scaffolds format": https://ablab.github.io/spades/output.html
 
-## Verification log
-2026-12-01: every claim re-checked by independent subagents against the sources above
-(verbatim quotes required). All confirmed after these fixes: Unicycler depth/circularity
-definitions added; Autocycler depth wording; Plassembler hybrid 2nd field; SPAdes
-metaplasmid/metaviral suffixes; Canu `class` source/docs mismatch noted.
-
-## Seen in the wild
-
-<!-- paste real headers here with tool + version, e.g.
-Unicycler 0.5.1: >1 length=5131221 depth=1.00x circular=true
--->
