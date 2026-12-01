@@ -60,7 +60,7 @@ def get_fasta_files(input_dir: str) -> list:
 
 
 def parse_fasta_header(header) -> dict:
-    return {"header_classification": int(header.contains("plasmid"))}
+    return {"header_classification": int("plasmid" in header)}
 
 
 def parse_contig_sequence_info(sequence: str) -> dict:
