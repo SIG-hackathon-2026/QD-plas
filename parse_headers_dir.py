@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-    python parse_fasta_folder.py /pad/naar/folder -r -o resultaten.csv
+    python parse_headers_dir.py /pad/naar/folder -r -o resultaten.csv
 """
 import argparse
 import csv
