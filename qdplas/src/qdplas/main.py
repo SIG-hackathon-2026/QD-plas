@@ -162,9 +162,9 @@ def classify_plasmids(contig_infos: pd.DataFrame) -> pd.DataFrame:
     features = ["length", "relative_length", "gc_content", "relative_gc_content"]
     X = contig_infos[features]
 
-    # For now, classify everything as chromosomic
-    contig_infos["classification"] = 0
-    return contig_infos
+    # # For now, classify everything as chromosomic
+    # contig_infos["classification"] = 0
+    # return contig_infos
 
     import joblib
     clf = joblib.load("models/rf_classifier.pkl")
