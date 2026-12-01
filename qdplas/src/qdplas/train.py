@@ -8,12 +8,14 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
+train_columns = ["length", "relative_length", "gc_content", "relative_gc_content", "depth", "header_classification"]
+
 def train_rf_classifier(input_file: str):
     # input file is a tsv where we extract the relevant features, namely:
     # length, relative_length, gc_content, relative_gc_content, depth, classification
 
     df = pd.read_csv(input_file, sep="\t")
-    X = df[["length", "relative_length", "gc_content", "relative_gc_content", "depth"]]
+    X = df[train_columns]
     y = df["classification"]
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -40,7 +42,7 @@ def train_svm_classifier(input_file: str):
     # length, relative_length, gc_content, relative_gc_content, depth, classification
 
     df = pd.read_csv(input_file, sep="\t")
-    X = df[["length", "relative_length", "gc_content", "relative_gc_content", "depth"]]
+    X = df[train_columns]
     y = df["classification"]
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -50,7 +52,7 @@ def train_svm_classifier(input_file: str):
     y_pred = clf.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
     print(f"Accuracy: {accuracy}")
-    
+
     # also show the confusion matrix
     from sklearn.metrics import confusion_matrix
     cm = confusion_matrix(y_test, y_pred)
