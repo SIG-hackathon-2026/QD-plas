@@ -156,9 +156,14 @@ def classify_fasta_file(fasta_location: str) -> list:
 def classify_plasmids(contig_infos: pd.DataFrame) -> pd.DataFrame:
     # use the rf_classifier made in train.py to classify the contig as plasmid or chromosomal
 
+
     # make sure the df is in the correct format for the classifier
     features = ["length", "relative_length", "gc_content", "relative_gc_content", "depth"]
     X = contig_infos[features]
+
+    # For now, classify everything as chromosomic
+    contig_infos["classification"] = 0
+    return contig_infos
 
     import joblib
     clf = joblib.load("models/rf_classifier.pkl")
