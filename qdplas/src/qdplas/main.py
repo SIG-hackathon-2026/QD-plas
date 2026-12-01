@@ -59,10 +59,8 @@ def get_fasta_files(input_dir: str) -> list:
     return fasta_files
 
 
-def parse_fasta_header(header:str) -> dict:
-    plasmid_or_genome = re.search(r"plasmid|chromosome", header, re.IGNORECASE)
-    b = 0 if plasmid_or_genome == "chromosome" else 1
-    return {"header_classification": b}
+def parse_fasta_header(header) -> dict:
+    return {"header_classification": int(header.contains("plasmid"))}
 
 
 def parse_contig_sequence_info(sequence: str) -> dict:
