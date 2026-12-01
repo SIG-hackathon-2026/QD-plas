@@ -40,7 +40,7 @@ def __main__():
 
 
 def parse_fasta_header(contig: str, assembler: str = "Autocycler") -> dict:
-    pass
+    return {}
 
 
 def parse_contig_sequence_info(sequence: str) -> dict:
@@ -56,21 +56,33 @@ def parse_contig_sequence_info(sequence: str) -> dict:
     return sequence_info
 
 
-def parse_fasta_sequence_info(record) -> dict:
+def parse_fasta_sequence_info(fasta_location) -> dict:
     # for each contig get sequence information
     # then get relative sequence information
-    sequence_info = parse_contig_sequence_info(str(record.seq))
-    # get relative length compared to the total length of all contigs
-    total_length = len(record.seq)
-    sequence_info["relative_length"] = (
-        sequence_info["length"] / total_length if total_length > 0 else 0
-    )
-    # get relative GC content compared to the total GC content of all contigs
-    total_gc_content = sequence_info["gc_content"] * sequence_info["length"]
-    sequence_info["relative_gc_content"] = (
-        sequence_info["gc_content"] / total_gc_content if total_gc_content > 0 else 0
-    )
-    return sequence_info
+    contig_infos = {}
+
+    for record in SeqIO.parse(fasta_location, "fasta"):
+        name = record.id
+        length = len(record.seq)
+        gc_content = (record.seq.count("G") + record.seq.count("C")) / len(record.seq) if len(record.seq) > 0 else 0
+        contig_infos[name] = {
+            "length": length,
+            "gc_content": gc_content,
+        }
+    # weighted with sequence length the total gc content
+    total_gc_content = sum(
+        contig_infos[name]["gc_content"] * contig_infos[name]["length"]
+        for name in contig_infos
+    ) / sum(contig_infos[name]["length"] for name in contig_infos) if contig_infos else 0
+    for name in contig_infos:
+        contig_infos[name]["relative_gc_content"] = (
+            contig_infos[name]["gc_content"] / total_gc_content if total_gc_content > 0 else 0
+        )
+        contig_infos[name]["relative_length"] = contig_infos[name]["length"] / sum(
+            contig_infos[n]["length"] for n in contig_infos
+        ) if contig_infos else 0
+
+    return contig_infos
 
 
 def qdplas_classify(fasta_location: str, output_file: str):
@@ -78,7 +90,8 @@ def qdplas_classify(fasta_location: str, output_file: str):
     contig_data = []
     for record in SeqIO.parse(fasta_location, "fasta"):
         header_info = parse_fasta_header(record.description)
-        sequence_info = parse_fasta_sequence_info(record)
+        sequence_info = parse_fasta_sequence_info(fasta_location)
+        sequence_info = sequence_info.get(record.id, {})
         # combine and add fasta name as well
         combined_info = {
             **header_info,
@@ -98,7 +111,10 @@ def qdplas_classify(fasta_location: str, output_file: str):
     # define the relative columns
     output_columns = ["fasta_name", "contig_name", "classification"]
 
-    output_df = df[output_columns]
+    # eventual output will not include all columns, only the specified ones
+    # output_df = df[output_columns]
+
+    output_df = df
     output_df.to_csv(output_file, sep="\t", index=False)
 
 
