@@ -16,7 +16,7 @@ platforms = ['linux-64']
 qdplas = { path = ".", editable = true }
 
 [tool.pixi.tasks]
-start = { cmd = "python -m qdplas.main" }
+qdplas = { cmd = "python -m qdplas.main" }
 
 [tool.pixi.dependencies]
 pandas = ">=3.1.2,<4"
