@@ -23,6 +23,12 @@ def train_rf_classifier(input_file: str):
     accuracy = accuracy_score(y_test, y_pred)
     print(f"Accuracy: {accuracy}")
 
+    # also show the confusion matrix
+    from sklearn.metrics import confusion_matrix
+    cm = confusion_matrix(y_test, y_pred)
+    print("Confusion Matrix:")
+    print(cm)
+
     # export classifier for later use to a file
     import joblib
     joblib.dump(clf, "models/rf_classifier.pkl")
@@ -44,6 +50,12 @@ def train_svm_classifier(input_file: str):
     y_pred = clf.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
     print(f"Accuracy: {accuracy}")
+    
+    # also show the confusion matrix
+    from sklearn.metrics import confusion_matrix
+    cm = confusion_matrix(y_test, y_pred)
+    print("Confusion Matrix:")
+    print(cm)
 
     # export classifier for later use to a file
     import joblib
