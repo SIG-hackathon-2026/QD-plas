@@ -16,6 +16,7 @@ import os
 import glob
 from Bio import SeqIO
 import pandas as pd
+import re
 
 FASTA_EXTENSIONS = (".fasta", ".fa", ".fna", ".fas", ".ffn", ".faa", ".frn")
 
@@ -58,8 +59,10 @@ def get_fasta_files(input_dir: str) -> list:
     return fasta_files
 
 
-def parse_fasta_header(contig: str, assembler: str = "Autocycler") -> dict:
-    return {}
+def parse_fasta_header(header:str) -> dict:
+    plasmid_or_genome = re.search(r"plasmid|genome", header, re.IGNORECASE)
+
+    return {plasmid_or_genome}
 
 
 def parse_contig_sequence_info(sequence: str) -> dict:
