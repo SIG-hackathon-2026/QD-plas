@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-train_columns = ["length", "relative_length", "gc_content", "relative_gc_content", "depth", "header_classification"]
+train_columns = ["length", "relative_length", "gc_content", "relative_gc_content"]
 
 def train_rf_classifier(input_file: str):
     # input file is a tsv where we extract the relevant features, namely:
@@ -16,7 +16,7 @@ def train_rf_classifier(input_file: str):
 
     df = pd.read_csv(input_file, sep="\t")
     X = df[train_columns]
-    y = df["classification"]
+    y = df["header_classification"]
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     clf = RandomForestClassifier(n_estimators=100, random_state=42)
@@ -43,7 +43,7 @@ def train_svm_classifier(input_file: str):
 
     df = pd.read_csv(input_file, sep="\t")
     X = df[train_columns]
-    y = df["classification"]
+    y = df["header_classification"]
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     from sklearn.svm import SVC
