@@ -25,9 +25,13 @@ def __main__():
     # parse cli arguments
     import argparse
 
-    parser = argparse.ArgumentParser(description="QD-plas: Classifying contigs as plasmid or chromosomal sequences.")
+    parser = argparse.ArgumentParser(
+        description="QD-plas: Classifying contigs as plasmid or chromosomal sequences."
+    )
     parser.add_argument("input", help="Fasta Input file containing contigs")
-    parser.add_argument("output", help="Output file for classification results, TSV format")
+    parser.add_argument(
+        "output", help="Output file for classification results, TSV format"
+    )
     args = parser.parse_args()
 
     qdplas_classify(args.input, args.output)
@@ -38,13 +42,19 @@ def __main__():
 def parse_fasta_header(contig: str, assembler: str = "Autocycler") -> dict:
     pass
 
+
 def parse_contig_sequence_info(sequence: str) -> dict:
     # Example parser for fasta sequence information
     # Modify this function based on the actual sequence features you want to extract
     sequence_info = {}
     sequence_info["length"] = len(sequence)
-    sequence_info["gc_content"] = (sequence.count("G") + sequence.count("C")) / len(sequence) if len(sequence) > 0 else 0
+    sequence_info["gc_content"] = (
+        (sequence.count("G") + sequence.count("C")) / len(sequence)
+        if len(sequence) > 0
+        else 0
+    )
     return sequence_info
+
 
 def parse_fasta_sequence_info(record) -> dict:
     # for each contig get sequence information
@@ -52,10 +62,14 @@ def parse_fasta_sequence_info(record) -> dict:
     sequence_info = parse_contig_sequence_info(str(record.seq))
     # get relative length compared to the total length of all contigs
     total_length = len(record.seq)
-    sequence_info["relative_length"] = sequence_info["length"] / total_length if total_length > 0 else 0
+    sequence_info["relative_length"] = (
+        sequence_info["length"] / total_length if total_length > 0 else 0
+    )
     # get relative GC content compared to the total GC content of all contigs
     total_gc_content = sequence_info["gc_content"] * sequence_info["length"]
-    sequence_info["relative_gc_content"] = sequence_info["gc_content"] / total_gc_content if total_gc_content > 0 else 0
+    sequence_info["relative_gc_content"] = (
+        sequence_info["gc_content"] / total_gc_content if total_gc_content > 0 else 0
+    )
     return sequence_info
 
 
@@ -66,7 +80,12 @@ def qdplas_classify(fasta_location: str, output_file: str):
         header_info = parse_fasta_header(record.description)
         sequence_info = parse_fasta_sequence_info(record)
         # combine and add fasta name as well
-        combined_info = {**header_info, **sequence_info, "fasta_name": fasta_location, "contig_name": record.id}
+        combined_info = {
+            **header_info,
+            **sequence_info,
+            "fasta_name": fasta_location,
+            "contig_name": record.id,
+        }
         contig_data.append(combined_info)
 
     # Convert to DataFrame for further processing
@@ -78,9 +97,10 @@ def qdplas_classify(fasta_location: str, output_file: str):
     # Save the classification results to the output file
     # define the relative columns
     output_columns = ["fasta_name", "contig_name", "classification"]
-    
+
     output_df = df[output_columns]
     output_df.to_csv(output_file, sep="\t", index=False)
+
 
 def classify_contig(contig_info: dict) -> str:
     # use the contig information to classify as plasmid or chromosomal
@@ -89,5 +109,6 @@ def classify_contig(contig_info: dict) -> str:
         return "chromosomal"
     else:
         return "plasmid"
+
 
 __main__()
