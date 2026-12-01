@@ -50,3 +50,15 @@ def train_svm_classifier(input_file: str):
     joblib.dump(clf, "models/svm_classifier.pkl")
 
     return clf
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Train classifiers for plasmid vs chromosomal contigs")
+    parser.add_argument("input_file", help="Input TSV file with contig features and classification")
+    parser.add_argument("classifier", help="Classifier to train", choices=["rf", "svm"])
+    args = parser.parse_args()
+
+    if args.classifier == "rf":
+        train_rf_classifier(args.input_file)
+    elif args.classifier == "svm":
+        train_svm_classifier(args.input_file)

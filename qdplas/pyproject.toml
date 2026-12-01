@@ -17,6 +17,7 @@ qdplas = { path = ".", editable = true }
 
 [tool.pixi.tasks]
 qdplas = { cmd = "python -m qdplas.main" }
+train = { cmd = "python -m train.main" }
 
 [tool.pixi.dependencies]
 pandas = ">=3.1.2,<4"
